@@ -43,7 +43,7 @@
                         $mahasiswa = array(
                             array(
                                 'nim' => '2021001',
-                                'nama' => 'Budi Santoso',
+                                'nama' => 'Damar Arif Ghifari',
                                 'jurusan' => 'Teknik Informatika',
                                 'semester' => 6,
                                 'ipk' => 3.75
