@@ -1,5 +1,21 @@
+<?php include 'koneksi.php'; ?>
+<?php
+// Ambil data mahasiswa dari database
+$query = "SELECT * FROM mahasiswa ORDER BY nama ASC";
+$result = mysqli_query($conn, $query);
+
+// Cek apakah ada data
+$mahasiswa = [];
+if ($result && mysqli_num_rows($result) > 0) {
+    while ($row = mysqli_fetch_assoc($result)) {
+        $mahasiswa[] = $row;
+    }
+}
+?>
+
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,8 +25,9 @@
     <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
 </head>
+
 <body>
-    
+
     <!-- HEADER -->
     <header class="bg-primary text-white py-3 shadow">
         <div class="container">
@@ -32,52 +49,12 @@
                 <div class="card shadow">
                     <div class="card-header bg-white d-flex justify-content-between align-items-center">
                         <h5 class="mb-0">Daftar Mahasiswa</h5>
-                        <button class="btn btn-primary btn-sm">
+                        <a href="tambah.php" class="btn btn-primary btn-sm">
                             <i class="bi bi-plus-circle"></i> Tambah Mahasiswa
-                        </button>
+                        </a>
                     </div>
                     <div class="card-body">
-                        
-                        <?php
-                        // Data mahasiswa (contoh data statis)
-                        $mahasiswa = array(
-                            array(
-                                'nim' => '2021001',
-                                'nama' => 'Damar Arif Ghifari',
-                                'jurusan' => 'Teknik Informatika',
-                                'semester' => 6,
-                                'ipk' => 3.75
-                            ),
-                            array(
-                                'nim' => '2021002',
-                                'nama' => 'Siti Nurhaliza',
-                                'jurusan' => 'Sistem Informasi',
-                                'semester' => 6,
-                                'ipk' => 3.85
-                            ),
-                            array(
-                                'nim' => '2021003',
-                                'nama' => 'Ahmad Fauzi',
-                                'jurusan' => 'Teknik Informatika',
-                                'semester' => 5,
-                                'ipk' => 3.50
-                            ),
-                            array(
-                                'nim' => '2021004',
-                                'nama' => 'Dewi Lestari',
-                                'jurusan' => 'Manajemen Informatika',
-                                'semester' => 4,
-                                'ipk' => 3.90
-                            ),
-                            array(
-                                'nim' => '2021005',
-                                'nama' => 'Rudi Hermawan',
-                                'jurusan' => 'Sistem Informasi',
-                                'semester' => 6,
-                                'ipk' => 3.65
-                            )
-                        );
-                        ?>
+
 
                         <!-- Tabel Data Mahasiswa -->
                         <div class="table-responsive">
@@ -94,33 +71,33 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <?php 
+                                    <?php
                                     $no = 1;
-                                    foreach($mahasiswa as $mhs): 
+                                    foreach ($mahasiswa as $mhs):
                                     ?>
-                                    <tr>
-                                        <td><?php echo $no++; ?></td>
-                                        <td><?php echo $mhs['nim']; ?></td>
-                                        <td><?php echo $mhs['nama']; ?></td>
-                                        <td><?php echo $mhs['jurusan']; ?></td>
-                                        <td><?php echo $mhs['semester']; ?></td>
-                                        <td>
-                                            <span class="badge bg-<?php echo $mhs['ipk'] >= 3.5 ? 'success' : 'warning'; ?>">
-                                                <?php echo $mhs['ipk']; ?>
-                                            </span>
-                                        </td>
-                                        <td>
-                                            <button class="btn btn-info btn-sm" title="Detail">
-                                                <i class="bi bi-eye"></i>
-                                            </button>
-                                            <button class="btn btn-warning btn-sm" title="Edit">
-                                                <i class="bi bi-pencil"></i>
-                                            </button>
-                                            <button class="btn btn-danger btn-sm" title="Hapus">
-                                                <i class="bi bi-trash"></i>
-                                            </button>
-                                        </td>
-                                    </tr>
+                                        <tr>
+                                            <td><?php echo $no++; ?></td>
+                                            <td><?php echo $mhs['nim']; ?></td>
+                                            <td><?php echo $mhs['nama']; ?></td>
+                                            <td><?php echo $mhs['jurusan']; ?></td>
+                                            <td><?php echo $mhs['semester']; ?></td>
+                                            <td>
+                                                <span class="badge bg-<?php echo $mhs['ipk'] >= 3.5 ? 'success' : 'warning'; ?>">
+                                                    <?php echo $mhs['ipk']; ?>
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <button class="btn btn-info btn-sm" title="Detail">
+                                                    <i class="bi bi-eye"></i>
+                                                </button>
+                                                <button class="btn btn-warning btn-sm" title="Edit">
+                                                    <i class="bi bi-pencil"></i>
+                                                </button>
+                                                <button class="btn btn-danger btn-sm" title="Hapus">
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            </td>
+                                        </tr>
                                     <?php endforeach; ?>
                                 </tbody>
                             </table>
@@ -128,10 +105,10 @@
 
                         <!-- Info Total Mahasiswa -->
                         <div class="alert alert-info mt-3">
-                            <i class="bi bi-info-circle"></i> 
+                            <i class="bi bi-info-circle"></i>
                             Total Mahasiswa: <strong><?php echo count($mahasiswa); ?></strong> orang
                         </div>
-                        
+
                     </div>
                 </div>
             </div>
@@ -159,4 +136,5 @@
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
+
 </html>
